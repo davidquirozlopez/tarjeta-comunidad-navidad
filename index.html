@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especial Navidad - maestríanimal</title>
+
+    <!-- Importando fuente Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Cargando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind con Montserrat -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Cargando Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Eliminar scrollbars dentro del iframe de Bettermode */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        /* Destellos radiales navideños en dorado cálido y carmesí sutil */
+        .bg-christmas-glow {
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(248, 173, 26, 0.14) 0%, transparent 32%),
+                radial-gradient(circle at 82% 15%, rgba(248, 173, 26, 0.10) 0%, transparent 28%),
+                radial-gradient(circle at 8% 92%, rgba(131, 0, 0, 0.22) 0%, transparent 36%),
+                radial-gradient(circle at 92% 88%, rgba(131, 0, 0, 0.20) 0%, transparent 34%);
+        }
+
+        /* Animación ultraligera de nieve y destellos dorados en CSS puro */
+        @keyframes snowfall {
+            0% {
+                transform: translate3d(0, -15px, 0);
+                opacity: 0;
+            }
+            15% {
+                opacity: var(--flake-opacity, 0.55);
+            }
+            85% {
+                opacity: var(--flake-opacity, 0.55);
+            }
+            100% {
+                transform: translate3d(var(--drift, 18px), 105vh, 0);
+                opacity: 0;
+            }
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            border-radius: 9999px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: snowfall var(--duration, 14s) linear var(--delay, 0s) infinite;
+        }
+
+        .snowflake--white {
+            background-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+        }
+
+        .snowflake--gold {
+            background-color: #F8AD1A;
+            box-shadow: 0 0 8px rgba(248, 173, 26, 0.65);
+        }
+
+        /* Respetar preferencia de movimiento reducido del usuario */
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none !important;
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-[#072219] via-[#0d3629] to-[#061b14] min-h-screen py-7 px-4 sm:px-6 md:py-10 text-slate-800 antialiased relative overflow-x-hidden">
+    
+    <!-- Capa de iluminación ambiental navideña -->
+    <div class="fixed inset-0 bg-christmas-glow pointer-events-none z-0"></div>
+
+    <!-- Capa de nieve suave y destellos dorados (22 partículas ligeras) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <span class="snowflake snowflake--white" style="left: 4%; width: 4px; height: 4px; --duration: 15s; --delay: -2s; --drift: 16px; --flake-opacity: 0.45;"></span>
+        <span class="snowflake snowflake--gold" style="left: 9%; width: 3px; height: 3px; --duration: 18s; --delay: -7s; --drift: -14px; --flake-opacity: 0.65;"></span>
+        <span class="snowflake snowflake--white" style="left: 14%; width: 5px; height: 5px; --duration: 13s; --delay: -4s; --drift: 20px; --flake-opacity: 0.35;"></span>
+        <span class="snowflake snowflake--white" style="left: 19%; width: 3px; height: 3px; --duration: 17s; --delay: -11s; --drift: -12px; --flake-opacity: 0.5;"></span>
+        <span class="snowflake snowflake--gold" style="left: 24%; width: 4px; height: 4px; --duration: 16s; --delay: -3s; --drift: 15px; --flake-opacity: 0.6;"></span>
+        <span class="snowflake snowflake--white" style="left: 29%; width: 4px; height: 4px; --duration: 14s; --delay: -9s; --drift: -18px; --flake-opacity: 0.4;"></span>
+        <span class="snowflake snowflake--white" style="left: 34%; width: 6px; height: 6px; --duration: 19s; --delay: -1s; --drift: 22px; --flake-opacity: 0.3;"></span>
+        <span class="snowflake snowflake--gold" style="left: 39%; width: 3px; height: 3px; --duration: 15s; --delay: -13s; --drift: -10px; --flake-opacity: 0.7;"></span>
+        <span class="snowflake snowflake--white" style="left: 44%; width: 4px; height: 4px; --duration: 16s; --delay: -6s; --drift: 14px; --flake-opacity: 0.45;"></span>
+        <span class="snowflake snowflake--white" style="left: 49%; width: 3px; height: 3px; --duration: 13s; --delay: -8s; --drift: -16px; --flake-opacity: 0.5;"></span>
+        <span class="snowflake snowflake--gold" style="left: 54%; width: 4px; height: 4px; --duration: 17s; --delay: -5s; --drift: 19px; --flake-opacity: 0.65;"></span>
+        <span class="snowflake snowflake--white" style="left: 59%; width: 5px; height: 5px; --duration: 15s; --delay: -12s; --drift: -20px; --flake-opacity: 0.35;"></span>
+        <span class="snowflake snowflake--white" style="left: 64%; width: 3px; height: 3px; --duration: 18s; --delay: -2s; --drift: 12px; --flake-opacity: 0.5;"></span>
+        <span class="snowflake snowflake--gold" style="left: 69%; width: 3px; height: 3px; --duration: 14s; --delay: -10s; --drift: -15px; --flake-opacity: 0.7;"></span>
+        <span class="snowflake snowflake--white" style="left: 74%; width: 4px; height: 4px; --duration: 16s; --delay: -4s; --drift: 17px; --flake-opacity: 0.45;"></span>
+        <span class="snowflake snowflake--white" style="left: 79%; width: 5px; height: 5px; --duration: 19s; --delay: -14s; --drift: -19px; --flake-opacity: 0.35;"></span>
+        <span class="snowflake snowflake--gold" style="left: 83%; width: 4px; height: 4px; --duration: 15s; --delay: -6s; --drift: 14px; --flake-opacity: 0.6;"></span>
+        <span class="snowflake snowflake--white" style="left: 87%; width: 3px; height: 3px; --duration: 13s; --delay: -9s; --drift: -13px; --flake-opacity: 0.5;"></span>
+        <span class="snowflake snowflake--white" style="left: 91%; width: 4px; height: 4px; --duration: 17s; --delay: -1s; --drift: 16px; --flake-opacity: 0.4;"></span>
+        <span class="snowflake snowflake--gold" style="left: 95%; width: 3px; height: 3px; --duration: 16s; --delay: -8s; --drift: -14px; --flake-opacity: 0.65;"></span>
+        <span class="snowflake snowflake--white" style="left: 22%; width: 3px; height: 3px; --duration: 20s; --delay: -15s; --drift: 11px; --flake-opacity: 0.4;"></span>
+        <span class="snowflake snowflake--gold" style="left: 76%; width: 3px; height: 3px; --duration: 19s; --delay: -11s; --drift: -12px; --flake-opacity: 0.55;"></span>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+        
+        <!-- Encabezado de la Sección -->
+        <header class="text-center max-w-3xl mx-auto mb-7 md:mb-9">
+            <!-- Etiqueta superior tipo píldora -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#F8AD1A]/40 backdrop-blur-sm mb-3.5 shadow-sm">
+                <i data-lucide="gift" class="h-3.5 w-3.5 text-[#F8AD1A]"></i>
+                <span class="text-[11px] sm:text-xs font-bold tracking-wider text-[#F8AD1A]">
+                    ESPECIAL NAVIDAD · <span class="lowercase font-semibold text-white">maestríanimal</span>
+                </span>
+                <i data-lucide="sparkles" class="h-3.5 w-3.5 text-[#F8AD1A]"></i>
+            </div>
+
+            <!-- Título principal -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2.5">
+                Que en Navidad <span class="text-[#F8AD1A]">el primer regalo</span> sea para ti
+            </h1>
+
+            <!-- Subtítulo motivador -->
+            <p class="text-emerald-100/85 text-sm sm:text-base font-normal leading-relaxed">
+                Invierte en tu crecimiento profesional en etología aplicada con formación basada en evidencia científica y acompañamiento experto.
+            </p>
+        </header>
+
+        <!-- Grid de 3 Tarjetas en una sola fila (compactas en altura) -->
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            
+            <!-- TARJETA 1 (Izquierda): Formación en Etología Aplicada en Perros -->
+            <article class="group relative bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-amber-200/40 border-t-4 border-t-[#007f91] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                <div>
+                    <!-- Badge superior e icono -->
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#007f91]/10 text-[#007f91] group-hover:bg-[#007f91] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="dog" class="h-5 w-5"></i>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#007f91]/10 text-[#007f91]">
+                            Especialidad Canina
+                        </span>
+                    </div>
+
+                    <!-- Título y descripción -->
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug mb-2.5 group-hover:text-[#007f91] transition-colors">
+                        Formación en Etología Aplicada en Perros
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Domina la evaluación clínica, la regulación emocional y el diseño de planes de intervención efectivos basados en ciencia.
+                    </p>
+                </div>
+
+                <!-- Botón pill-shaped -->
+                <div class="mt-5 pt-1">
+                    <a href="https://academia.maestrianimal.com/course/formacion-etologia-perros" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-[#007f91] hover:bg-[#006473] text-white font-bold text-xs sm:text-sm py-3 px-5 rounded-full shadow-md hover:shadow-lg transition-all duration-200 group/btn">
+                        <i data-lucide="gift" class="h-4 w-4 text-amber-200 shrink-0"></i>
+                        <span>Regalarme esta formación</span>
+                        <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- TARJETA 2 (Centro): Formación en Etología Aplicada en Gatos -->
+            <article class="group relative bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-amber-200/40 border-t-4 border-t-[#ca6700] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                <div>
+                    <!-- Badge superior e icono -->
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#ca6700]/10 text-[#ca6700] group-hover:bg-[#ca6700] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="cat" class="h-5 w-5"></i>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#ca6700]/10 text-[#ca6700]">
+                            Especialidad Felina
+                        </span>
+                    </div>
+
+                    <!-- Título y descripción -->
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug mb-2.5 group-hover:text-[#ca6700] transition-colors">
+                        Formación en Etología Aplicada en Gatos
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Especialízate en comportamiento felino, gestión ambiental y abordaje clínico de alteraciones emocionales en gatos.
+                    </p>
+                </div>
+
+                <!-- Botón pill-shaped -->
+                <div class="mt-5 pt-1">
+                    <a href="https://academia.maestrianimal.com/course/formacion-etologia-gatos" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-[#ca6700] hover:bg-[#a65400] text-white font-bold text-xs sm:text-sm py-3 px-5 rounded-full shadow-md hover:shadow-lg transition-all duration-200 group/btn">
+                        <i data-lucide="gift" class="h-4 w-4 text-amber-200 shrink-0"></i>
+                        <span>Regalarme esta formación</span>
+                        <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- TARJETA 3 (Derecha): Comunidad Profesional -->
+            <article class="group relative bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-xl border border-amber-200/40 border-t-4 border-t-[#F8AD1A] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                <div>
+                    <!-- Badge superior e icono -->
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-[#00505b] text-[#F8AD1A] group-hover:bg-[#003c45] transition-colors duration-300 flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="award" class="h-5 w-5"></i>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#00505b]/10 text-[#00505b] border border-[#F8AD1A]/50">
+                            Membresía Exclusiva
+                        </span>
+                    </div>
+
+                    <!-- Título y descripción -->
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug mb-2.5 group-hover:text-[#00505b] transition-colors">
+                        Comunidad Profesional
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Accede a mentorías semanales en vivo, análisis de casos clínicos del mes, tests diagnósticos y acompañamiento continuo.
+                    </p>
+                </div>
+
+                <!-- Botón pill-shaped -->
+                <div class="mt-5 pt-1">
+                    <a href="https://www.maestrianimal.com/precios-comunidad" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-[#00505b] hover:bg-[#003c45] border border-[#F8AD1A]/60 text-white font-bold text-xs sm:text-sm py-3 px-5 rounded-full shadow-md hover:shadow-lg transition-all duration-200 group/btn">
+                        <i data-lucide="gift" class="h-4 w-4 text-[#F8AD1A] shrink-0"></i>
+                        <span>Regalarme esta membresía</span>
+                        <i data-lucide="arrow-up-right" class="h-4 w-4 text-[#F8AD1A] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 shrink-0"></i>
+                    </a>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <!-- Inicialización de iconos de Lucide -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
